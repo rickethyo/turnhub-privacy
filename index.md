@@ -180,8 +180,8 @@ the report. The app sends no report automatically. Google handles the form under
 
 ## Links that leave the app
 
-Official rules, PayPal and Cash App links open in your browser or that app only when you
-tap them. Those services handle what you do there under their own policies.
+Official rules links open in your browser only when you
+tap them. Those sites handle what you do there under their own policies.
 
 ## Children
 
