@@ -5,7 +5,7 @@ permalink: /
 
 # TurnHub Privacy Policy
 
-Effective 11 December 2026. This policy covers the TurnHub Android app
+Effective 23 December 2026. This policy covers the TurnHub Android app
 (`com.turnhub.android`) and its Wear OS companion.
 
 ## The short version
@@ -147,6 +147,12 @@ and **Commander card art** in Settings turns the lookups off. While you type a
 card name, what you have typed so far is sent to suggest cards, and choosing a
 Magic card lists its printings so you can pick the art.
 
+**Card rulings** come from [Scryfall](https://scryfall.com) only when someone
+opens them: the commander's name, or the card name typed in **Search card
+rulings** (including what you have typed so far, to suggest cards), is sent with
+the app's version. The answer is kept in the app's cache. This works whether or
+not **Commander card art** is on.
+
 ## Planechase and Archenemy cards
 
 When a player turns on Planechase with the digital deck, the app downloads the
@@ -193,3 +199,9 @@ personal information from anyone.
 Changes to this policy are published here, with a new effective date. Questions
 go to the developer contact email on TurnHub's Google Play listing, or open an
 issue at <https://github.com/rickethyo/turnhub-privacy/issues>.
+
+## Change record
+
+- **23 December 2026:** added Magic card rulings, looked up on Scryfall only when someone opens them.
+- **23 December 2026:** the support and donation page and its PayPal and Cash App links were removed from the app; the policy no longer refers to them.
+- **11 December 2026:** policy rewritten for the standalone app, Play together and the Wear OS companion.
