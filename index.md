@@ -5,99 +5,118 @@ permalink: /
 
 # TurnHub Privacy Policy
 
-Effective 10 December 2026. This policy covers the TurnHub Android app
-(`com.turnhub.android`), its Wear OS companion and the TurnHub table hardware
-it controls.
+Effective 11 December 2026. This policy covers the TurnHub Android app
+(`com.turnhub.android`) and its Wear OS companion.
 
 ## The short version
 
 The app has no ads, analytics, tracking or automatic crash reporting, and
-TurnHub runs no app servers. Game and player data stays on your phone or on
-your own TurnHub table controller (the "Atlas"), except for sharing you choose.
-You can play on one phone or tablet without an Atlas at all. Optional bug
-reports are described below.
+TurnHub runs no app servers. Game and player data stays on your phone or
+tablet unless you share it or Android's own backup copies it. The main way to share is a Play together game:
+joining one with a saved player copies that player and their match history
+between your device and the host's. Details are below.
 
 ## What the app stores and where
 
-- **On your Atlas.** Paired phones automatically exchange player copies
-  (stable ID, name, color, preset avatar, creation/update times and salted
-  PIN/password verifier) and finished game records. Pairing allows that phone
-  to read these copies, player totals and archived games. Plaintext profile
-  PINs/passwords, private account-link keys, pictures and tile backgrounds are excluded.
-  Basic identities and totals use internal storage; appearance and detailed
-  history need a microSD card. The separate Atlas account system stores
-  your profile name, a PIN or password (stored hashed),
-  game settings, accessibility preferences and game statistics on Atlas. The app reaches it over your configured home
-  Wi-Fi; initial setup uses Atlas's own hotspot. Profile data and game history
-  are not sent to us or to external card services. Optional card lookups are
-  described below. Whoever
-  administers that Atlas can remove profiles or factory-reset it, which erases
-  this data.
-- **On your phone, without an Atlas.** Players you add on the device (name,
-  color, avatar or a picture you choose, an optional PIN or password stored
-  hashed), game settings, the game in progress, game history and statistics
-  are saved in the app's private storage. They leave the phone only when you
-  choose sharing: Android's own backup, if you have it turned on, may copy
-  them to your Google account (saved Atlas passwords and sign-in secrets are
-  excluded, along with phone pairing keys); pairing with an Atlas also copies
-  player copies and game records there automatically. Shared games also send the current match to guests you
-  invite on your Wi-Fi, as described below.
-- **On your phone, with an Atlas.** The app remembers its device pairing key
-  in private storage, excluded from cloud backup and device transfer. Atlas
-  stores only a hash of that key. Forget paired phones on Atlas revokes all
-  phone keys. Copied profiles stay on the receiving device by default, including
-  offline. The device owner may turn off retaining automatic copies; unused
-  copies are then removed after 24 hours disconnected, while current/saved
-  setups and match records stay. Copying does not unlock account settings or
-  detailed statistics, and never grants device Admin. The app also remembers the Atlas Wi-Fi password and, if you
-  turn on automatic sign-in, your profile's PIN or password. That secret is
-  encrypted with a key Android releases only after your fingerprint, face or
-  screen lock.
+- **On your phone or tablet.** Players you add on the device (name,
+  color, avatar or a picture you choose, saved commanders and their pictures,
+  an optional PIN or password stored hashed), game settings, the game in
+  progress, game history and statistics are saved in the app's private storage.
+  Players and games that other devices share with you, as described below, are
+  saved there too.
+- **Backup.** If you have Android's own backup or device transfer turned on, it
+  may copy this data, including hashed PINs, to your Google account or your new
+  device. Play together room access is excluded.
+- **Sharing from the app.** Sharing a result, a player's statistics or a match
+  spreadsheet (CSV) hands it to the app you pick. These can include player names,
+  and the spreadsheet includes profile IDs.
 - Uninstalling the app or clearing its storage removes everything it saved on
-  the phone.
+  that device. It does not remove copies already on other devices.
 
 ## Permissions
 
-- **Camera:** scans the QR codes TurnHub shows during setup. Images are
+- **Camera:** scans TurnHub QR codes to join a game or copy an account. Images are
   processed on the phone and never stored or sent.
-- **Player pictures:** chosen with Android's file picker, so the app sees only
-  the picture you pick. It is cropped, compressed and stored with that player.
-- **Nearby devices / local network and Wi-Fi state:** finds and joins your
-  Atlas's Wi-Fi network, or hosts/joins a shared game on your current Wi-Fi.
-- **Biometrics:** unlocks your saved sign-in, if you turn that on.
-- **Notifications and foreground service:** shows table status and keeps the
-  connection to the Atlas while a game is running.
-- **Internet:** used to download TurnHub firmware updates and, if you name a
-  commander, to fetch that card's art (see below).
+- **Pictures:** player and commander pictures are chosen with Android's photo
+  picker, so the app sees only the picture you pick. It is cropped, compressed
+  and stored with that player or game.
+- **Nearby devices / local network and Wi-Fi state:** finds, hosts or joins
+  a shared game, or copies an account, on your current Wi-Fi.
+- **Notifications and foreground service:** shows whose turn it is,
+  including player names, and keeps a shared game connected for a short time
+  after you leave the app. The turn notification can appear on your lock screen.
+- **Internet:** used to fetch card art and Planechase or Archenemy cards
+  (see below).
 
-## Shared games on your Wi-Fi
+## Shared games on your Wi-Fi (Play together)
 
-When you host a game, devices using your join code or QR invitation
-receive the current table: player names, commander names, life totals and counters
-and turns. Player
-guests can request changes to their own player; the host validates and
-saves them. Your account credentials, profile links, local library, historical
-games and player pictures are not sent. Guests hold the shared view in memory
-without saving it as their own match/history or awarding their own statistics.
+Play together sends data directly between the host's device and the joined
+devices on the same Wi-Fi, over encrypted connections. It does not go through
+the internet or any TurnHub server.
 
-While you share in standard joining, your device announces a TurnHub game on
-the local Wi-Fi (a session number and its certificate fingerprint, not the code
-or any game data), and anyone on that Wi-Fi who learns the join code can join.
-With "Guests must scan a QR code" on, nothing is announced and only the QR
-invitation, which also pins the encrypted TLS connection, grants access. Share
-codes and invitations only with your table. You can disconnect guests or stop sharing.
-Invitations, guest tokens and retry receipts are not saved across process death.
-An explicitly copied invitation can remain on Android's clipboard or in an app
-you choose to share it through. TurnHub does not upload invitations or shared
-matches to any cloud service. This feature uses your existing Wi-Fi; it does not
-change its settings or require internet access.
+**Finding a game.** While you host, your device announces the game on the local
+Wi-Fi: the room name if you set one, your device model, the game type, how guests
+may join, a room number and the connection's certificate fingerprint. The join
+code is not announced. This happens in every joining mode, including QR-only.
 
-## Firmware updates
+**Who can join.** You choose Open (anyone on the Wi-Fi), PIN (anyone with the room
+PIN or join code) or QR-only (anyone with the QR invitation). Anyone who
+meets that rule can see what the host sends, even before choosing a player, so
+use Open only on a Wi-Fi network you trust.
 
-To check for and download firmware updates, the app requests TurnHub's
-firmware release files from GitHub (`github.com/rickethyo/TurnHub` releases). GitHub receives the request (including your IP
-address) under [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
-No account or personal data is included.
+**What the host sends to joined devices:**
+
+- The current game: player names and profile IDs, commanders, life totals,
+  counters, turns, timers and the game's action log.
+- Each seated player's color, avatar, player picture and tile background, and any
+  custom commander pictures in the game. Pictures too large to send are left out.
+- The list of players saved on the host, so guests can pick theirs: name,
+  profile ID, color, preset avatar and whether the player has a PIN.
+- The names of saved game setups (with their game type and player names) and saved
+  guest names, and the names and device models of the connected screens.
+
+Saved PINs and passwords, hashed or not, are not sent by the host. Guests keep the
+game view and its pictures in memory and do not save them.
+
+**What a joining device sends to the host:** its device model and, when you join with
+a player saved on your device, that player's name, profile ID, color, avatar,
+picture, creation and last-change times, and hashed PIN or password if it has one.
+Entering a PIN or password sends it over the encrypted connection so the host can
+check it. The host saves the player as one of its own players.
+
+**Match history sync.** When you join with a player saved on your device, your
+device and the host automatically exchange that player's finished games, and
+each saves the ones it was missing. This happens when you join, when a game
+ends and when the host's history changes. Those records include the names,
+profile IDs and results of everyone in those games, including games played
+elsewhere. Player details are kept in step too: the newest name, color, avatar and
+picture are saved on both devices, and if the host knows you under another profile
+ID, the two IDs may be linked.
+
+**Moving the host.** If you hand hosting to a joined device, the whole current game,
+including custom commander pictures, moves to that device and is saved there.
+
+**What stays afterwards.** Saved players and match history stay on each device that
+received them after the game ends. Deleting them on one device does not delete
+them on the others.
+
+**Saved room access.** So you can reconnect after closing the app, a joined device
+saves its invitation and access token, and the host saves the room's access keys and
+its list of joined devices (including their tokens, player names and device models).
+These are encrypted with a key that stays on the device and are left out of Android
+backup. A guest's copy is deleted when it leaves, or when it next reaches the host
+and finds it was removed or the room has ended. The host's is deleted when it stops
+hosting.
+
+You can disconnect guests or stop sharing at any time. A room code or invitation you copy
+can remain on Android's clipboard or in an app you paste it into.
+
+## Copying an account to another device
+
+Choosing to use an account on another device shows a one-time QR code. The device
+that scans it receives that player over an encrypted connection on the same Wi-Fi: name,
+profile IDs, color, avatar, pictures, saved commanders, hashed PIN or password, and
+that player's match history, which includes the other players in those games.
 
 ## Wear OS companion
 
@@ -105,7 +124,7 @@ If you install TurnHub on a Wear OS watch paired with your phone, the phone
 sends the watch what it needs to show your own seat while a game runs: the
 game's phase, the active player's name, whether it is your turn, the turn
 number and timer, your seat's name and life total, and your commander's art
-(or your player picture) as a small image. The watch sends back only the life
+(or the picture you chose for it) as a small image. The watch sends back only the life
 changes and Pass you tap on it. This uses Google Play services' Wearable data
 layer between your own paired devices; TurnHub sends none of it to us. Google
 may relay it through its servers when the watch is not directly connected to
@@ -119,15 +138,16 @@ their tile in any game, the app asks that card game's database for the card's
 art and shows it on the player's tile: [Scryfall](https://scryfall.com) for
 Magic, [TCGdex](https://tcgdex.dev) for Pokémon, [Lorcast](https://lorcast.com)
 for Lorcana and [YGOPRODeck](https://ygoprodeck.com) for Yu-Gi-Oh!. Only the
-card name typed in (or a request for a random card) is sent; each service
-receives the request (including your IP address) under its own privacy policy,
+card name typed in or the chosen card's public ID (or a request for a random card)
+and the app's version are sent; each service receives the request (including your
+IP address) under its own privacy policy,
 for example [Scryfall's](https://scryfall.com/docs/privacy). The art is kept in
 the app's cache so each card is looked up once. Choosing a card is optional,
 and **Commander card art** in Settings turns the lookups off. While you type a
 card name, what you have typed so far is sent to suggest cards, and choosing a
 Magic card lists its printings so you can pick the art.
 
-## Planechase planes
+## Planechase and Archenemy cards
 
 When a player turns on Planechase with the digital deck, the app downloads the
 list of planes and phenomena (names, rules text, release membership and art) from
@@ -136,22 +156,18 @@ is first shown or previewed in the deck browser. Custom deck names are not
 uploaded. Card lookups identify the requested cards by their public card IDs;
 complete decks, player profiles and game history are not sent. Nothing
 about the players is sent; Scryfall receives the
-requests (including your IP address) under
+requests (including your IP address and the app's version) under
 [Scryfall's privacy policy](https://scryfall.com/docs/privacy). The cards are
-kept on the phone. While it shows that game, an Atlas on home Wi-Fi can also
-fetch missing face-up and upcoming cards directly from Scryfall if the phone
-transfer has not delivered them. Those requests contain public card IDs and
-come from Atlas's internet connection; no account, PIN, game history or other
-private game state is included. Atlas stores the fetched text and artwork on
-its microSD card for offline use. Playing with your own physical cards causes
-no plane downloads.
+kept on the phone. Playing with your own physical cards causes
+no downloads. Setting up an Archenemy game downloads its scheme cards the same
+way.
 
 ## Optional bug reports
 
 Choosing **Report a bug** opens a Google Form in your browser. Its editable
 defaults include the installed app version/build, phone/tablet type,
 manufacturer/model, Android version, display size and the current screen/game
-context when known. An Atlas report can include its last known firmware version.
+context when known.
 The app does not include player names, profile identifiers, passwords, session
 tokens or device serial numbers.
 
@@ -161,6 +177,11 @@ collects your signed-in Google-account email address, your answers and any file
 you choose to upload; these are available to the TurnHub developer for reviewing
 the report. The app sends no report automatically. Google handles the form under
 [Google's privacy policy](https://policies.google.com/privacy).
+
+## Links that leave the app
+
+Official rules, PayPal and Cash App links open in your browser or that app only when you
+tap them. Those services handle what you do there under their own policies.
 
 ## Children
 
